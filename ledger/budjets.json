@@ -1,0 +1,14 @@
+[
+  {
+    "category": "Food",
+    "limit": 5000
+  },
+  {
+    "category": "Transport",
+    "limit": 2000
+  },
+  {
+    "category": "Entertainment",
+    "limit": 3000
+  }
+]
