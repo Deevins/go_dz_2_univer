@@ -6,9 +6,5 @@
   {
     "category": "Transport",
     "limit": 2000
-  },
-  {
-    "category": "Entertainment",
-    "limit": 3000
   }
 ]

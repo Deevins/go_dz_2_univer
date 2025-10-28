@@ -13,6 +13,11 @@ import (
 	"github.com/gorilla/mux"
 )
 
+// Validatable — интерфейс проверки данных.
+type Validatable interface {
+	Validate() error
+}
+
 // Transaction — модель финансовой транзакции.
 type Transaction struct {
 	ID          int       `json:"id"`
@@ -26,18 +31,49 @@ type Transaction struct {
 type Budget struct {
 	Category string  `json:"category"`
 	Limit    float64 `json:"limit"`
-	Period   string  `json:"period,omitempty"` // можно не использовать
+	Period   string  `json:"period,omitempty"`
+}
+
+// Validate проверяет корректность полей транзакции.
+func (t Transaction) Validate() error {
+	if t.Amount <= 0 {
+		return errors.New("transaction amount must be positive")
+	}
+	if t.Category == "" {
+		return errors.New("transaction category cannot be empty")
+	}
+	return nil
+}
+
+// Validate проверяет корректность бюджета.
+func (b Budget) Validate() error {
+	if b.Limit <= 0 {
+		return errors.New("budget limit must be positive")
+	}
+	if b.Category == "" {
+		return errors.New("budget category cannot be empty")
+	}
+	return nil
 }
 
 var (
-	transactions []Transaction             // хранилище транзакций
-	budgets      = make(map[string]Budget) // хранилище бюджетов
+	transactions []Transaction
+	budgets      = make(map[string]Budget)
 )
 
+// CheckValid — универсальная функция проверки интерфейса Validatable.
+func CheckValid(v Validatable) error {
+	return v.Validate()
+}
+
 // SetBudget добавляет или обновляет бюджет.
-func SetBudget(b Budget) {
+func SetBudget(b Budget) error {
+	if err := b.Validate(); err != nil {
+		return err
+	}
 	budgets[b.Category] = b
-	fmt.Printf("✅ Budget set for category '%s': %.2f\n", b.Category, b.Limit)
+	fmt.Printf("Budget set for category '%s': %.2f\n", b.Category, b.Limit)
+	return nil
 }
 
 // LoadBudgets загружает бюджеты из JSON-файла.
@@ -47,18 +83,20 @@ func LoadBudgets(r io.Reader) error {
 		return fmt.Errorf("failed to parse budgets: %w", err)
 	}
 	for _, b := range loaded {
-		SetBudget(b)
+		if err := SetBudget(b); err != nil {
+			fmt.Println("Invalid budget:", err)
+		}
 	}
 	return nil
 }
 
-// AddTransaction добавляет новую транзакцию с проверкой бюджета.
+// AddTransaction добавляет новую транзакцию с проверкой валидации и бюджета.
 func AddTransaction(tx Transaction) error {
-	if tx.Amount == 0 {
-		return errors.New("transaction amount cannot be zero")
+	if err := tx.Validate(); err != nil {
+		return err
 	}
 
-	// Проверка бюджета, если есть
+	// Проверка бюджета
 	if b, ok := budgets[tx.Category]; ok {
 		var currentTotal float64
 		for _, t := range transactions {
@@ -67,19 +105,18 @@ func AddTransaction(tx Transaction) error {
 			}
 		}
 		if currentTotal+tx.Amount > b.Limit {
-			return fmt.Errorf("budget exceeded for category '%s': limit %.2f, tried to add %.2f (total would be %.2f)",
-				tx.Category, b.Limit, tx.Amount, currentTotal+tx.Amount)
+			return fmt.Errorf("budget exceeded for category '%s': limit %.2f, total would be %.2f",
+				tx.Category, b.Limit, currentTotal+tx.Amount)
 		}
 	}
 
-	// Присвоение ID и даты
 	tx.ID = len(transactions) + 1
 	if tx.Date.IsZero() {
 		tx.Date = time.Now()
 	}
 
 	transactions = append(transactions, tx)
-	fmt.Printf("✅ Added transaction: %+v\n", tx)
+	fmt.Printf("Added transaction: %+v\n", tx)
 	return nil
 }
 
@@ -90,7 +127,6 @@ func ListTransactions() []Transaction {
 	return result
 }
 
-// HTTP-обработчик для /transactions
 func handleListTransactions(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(ListTransactions())
@@ -99,43 +135,52 @@ func handleListTransactions(w http.ResponseWriter, r *http.Request) {
 func main() {
 	fmt.Println("📘 Ledger service started on port 9090")
 
-	// 1️⃣ Загрузка бюджетов из файла
+	// Проверим интерфейс Validatable через универсальную функцию
+	fmt.Println("\nTesting validation through interface:")
+
+	txTest := Transaction{Amount: -50, Category: ""}
+	bTest := Budget{Category: "", Limit: -100}
+
+	if err := CheckValid(txTest); err != nil {
+		fmt.Println("Transaction validation failed:", err)
+	} else {
+		fmt.Println("Transaction valid")
+	}
+
+	if err := CheckValid(bTest); err != nil {
+		fmt.Println("Budget validation failed:", err)
+	} else {
+		fmt.Println("Budget valid")
+	}
+
+	//Загрузка бюджетов
 	file, err := os.Open("budgets.json")
 	if err != nil {
-		fmt.Println("⚠️ No budgets.json found, using default budgets")
-		// если файла нет — создаем дефолтные бюджеты
-		SetBudget(Budget{Category: "Food", Limit: 5000})
-		SetBudget(Budget{Category: "Transport", Limit: 2000})
+		fmt.Println("⚠️ No budgets.json found, using defaults")
+		_ = SetBudget(Budget{Category: "Food", Limit: 5000})
+		_ = SetBudget(Budget{Category: "Transport", Limit: 2000})
 	} else {
 		defer file.Close()
 		reader := bufio.NewReader(file)
 		if err := LoadBudgets(reader); err != nil {
-			fmt.Println("❌ Failed to load budgets:", err)
+			fmt.Println("Failed to load budgets:", err)
 			return
 		}
 	}
 
-	// 2️⃣ Пробные транзакции
-	fmt.Println("\n💰 Testing transactions:")
+	fmt.Println("\nTesting transactions with validation and budgets:")
 
-	err = AddTransaction(Transaction{Amount: 1200, Category: "Food", Description: "Groceries"})
-	if err != nil {
-		fmt.Println("❌", err)
+	testTxs := []Transaction{
+		{Amount: 1000, Category: "Food", Description: "Groceries"},
+		{Amount: 4500, Category: "Food", Description: "Restaurant"}, // превышает лимит
+		{Amount: 300, Category: "Transport", Description: "Taxi"},
+		{Amount: -500, Category: "Transport", Description: "Negative test"}, // невалидная
 	}
 
-	err = AddTransaction(Transaction{Amount: 4500, Category: "Food", Description: "Restaurant"})
-	if err != nil {
-		fmt.Println("❌", err)
-	}
-
-	err = AddTransaction(Transaction{Amount: 300, Category: "Transport", Description: "Taxi"})
-	if err != nil {
-		fmt.Println("❌", err)
-	}
-
-	err = AddTransaction(Transaction{Amount: 2500, Category: "Transport", Description: "Fuel"})
-	if err != nil {
-		fmt.Println("❌", err)
+	for _, tx := range testTxs {
+		if err := AddTransaction(tx); err != nil {
+			fmt.Println("error in AddTransaction", err)
+		}
 	}
 
 	fmt.Println("\n📋 Final list of transactions:")
@@ -143,7 +188,6 @@ func main() {
 		fmt.Printf(" - [%d] %s: %.2f (%s)\n", tx.ID, tx.Category, tx.Amount, tx.Description)
 	}
 
-	// 3️⃣ HTTP API
 	r := mux.NewRouter()
 	r.HandleFunc("/transactions", handleListTransactions).Methods(http.MethodGet)
 
