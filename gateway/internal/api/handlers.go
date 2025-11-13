@@ -5,6 +5,8 @@ import (
 	"io"
 	"net/http"
 	"strings"
+
+	"github.com/Deevins/go_dz_2_univer/ledger/pkg/ledger"
 )
 
 // helper: единый формат ошибок
@@ -110,11 +112,7 @@ func CreateBudgetHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Устанавливаем/обновляем бюджет
-	// ledger.SetBudget возвращает error в нашей версии ledger? В ранних примерах он не возвращал ошибку.
-	// Если SetBudget возвращает ошибку — обработаем, иначе предполагаем успех.
 	if err := ledger.SetBudget(domain); err != nil {
-		// Если в ledger.SetBudget нет возвращаемого err, этот блок не будет компилироваться —
-		// в этом случае измените SetBudget в ledger на возвращение error, либо уберите проверку.
 		writeError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
@@ -124,19 +122,7 @@ func CreateBudgetHandler(w http.ResponseWriter, r *http.Request) {
 
 // GET /api/budgets
 func ListBudgetsHandler(w http.ResponseWriter, r *http.Request) {
-	// предполагаем, что ledger предоставляет ListBudgets() []ledger.Budget
-	var budgets []ledger.Budget
-	// попробуем вызвать ListBudgets; если не существует — fallback: вернуть пустой массив
-	// (коммент: если у вас в ledger нет ListBudgets, добавьте её)
-	defer func() {
-		// если panic — вернём 500
-		if rec := recover(); rec != nil {
-			writeError(w, http.StatusInternalServerError, "failed to list budgets")
-		}
-	}()
-
-	// Вызов функции. Если она есть — компиляция пройдет; иначе нужно добавить ListBudgets в ledger.
-	budgets = ledger.ListBudgets()
+	budgets := ledger.ListBudgets()
 
 	resp := make([]BudgetResponse, 0, len(budgets))
 	for _, b := range budgets {
@@ -144,16 +130,3 @@ func ListBudgetsHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	writeJSON(w, http.StatusOK, resp)
 }
-
-// Note: если у вас SetBudget в ledger не возвращает error, замените вызов и обработку выше на:
-// ledger.SetBudget(domain)
-// writeJSON(..., ToBudgetResponse(domain))
-//
-// Аналогично, если ledger.ListBudgets отсутствует — добавьте простую реализацию в ledger:
-// func ListBudgets() []Budget {
-//     res := make([]Budget, 0, len(budgets))
-//     for _, b := range budgets {
-//         res = append(res, b)
-//     }
-//     return res
-// }

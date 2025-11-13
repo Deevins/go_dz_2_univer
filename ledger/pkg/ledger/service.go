@@ -79,3 +79,9 @@ func ListBudgets() []Budget {
 	}
 	return list
 }
+
+// Reset очищает хранилище транзакций и бюджетов (используется в тестах).
+func Reset() {
+	transactions = nil
+	budgets = make(map[string]Budget)
+}

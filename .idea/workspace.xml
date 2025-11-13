@@ -5,19 +5,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="8f93fe61-ba33-46f5-967f-4f5e8efe0856" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/gateway/internal/api/handlers.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gateway/internal/api/middleware.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/gateway/internal/api/server.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ledger/cmd/ledger/main.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ledger/pkg/ledger/models.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ledger/pkg/ledger/service.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ledger/pkg/ledger/validate.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gateway/internal/api/handlers_test.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ledger/pkg/ledger/ledger_test.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/go_dz_2_univer.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/go_dz_2_univer.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/gateway/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/gateway/go.mod" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gateway/internal/api/dto.go" beforeDir="false" afterPath="$PROJECT_DIR$/gateway/internal/api/dto.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gateway/main.go" beforeDir="false" afterPath="$PROJECT_DIR$/gateway/main.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ledger/budgets.json" beforeDir="false" afterPath="$PROJECT_DIR$/ledger/cmd/ledger/budgets.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gateway/internal/api/handlers.go" beforeDir="false" afterPath="$PROJECT_DIR$/gateway/internal/api/handlers.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ledger/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/ledger/go.mod" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ledger/main.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ledger/go.sum" beforeDir="false" afterPath="$PROJECT_DIR$/ledger/go.sum" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ledger/pkg/ledger/service.go" beforeDir="false" afterPath="$PROJECT_DIR$/ledger/pkg/ledger/service.go" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -35,7 +31,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="feature/task-3" />
+        <entry key="$PROJECT_DIR$" value="feature/task-4" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -56,12 +52,14 @@
     "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "DefaultGoTemplateProperty": "Go File",
     "Go Build.go build github.com/Deevins/go_dz_2_univer/ledger.executor": "Run",
+    "Go Test.TestBudgetHandlers in github.com/Deevins/go_dz_2_univer/gateway/internal/api.executor": "Run",
+    "Go Test.TestTransactionValidate in github.com/Deevins/go_dz_2_univer/ledger/pkg/ledger.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.go.formatter.settings.were.checked": "true",
     "RunOnceActivity.go.migrated.go.modules.settings": "true",
     "RunOnceActivity.go.modules.go.list.on.any.changes.was.set": "true",
-    "git-widget-placeholder": "feature/task-4",
+    "git-widget-placeholder": "feature/task-5",
     "go.import.settings.migrated": "true",
     "go.sdk.automatically.set": "true",
     "last_opened_file_path": "C:/Users/dezer/GolandProjects/go_dz_2_univer",
@@ -75,7 +73,7 @@
       <recent name="C:\Users\dezer\GolandProjects\go_dz_2_univer\ledger\cmd\ledger" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Go Test.TestBudgetHandlers in github.com/Deevins/go_dz_2_univer/gateway/internal/api">
     <configuration name="go build github.com/Deevins/go_dz_2_univer/ledger" type="GoApplicationRunConfiguration" factoryName="Go Application" temporary="true" nameIsGenerated="true">
       <module name="go_dz_2_univer" />
       <working_directory value="$PROJECT_DIR$/ledger" />
@@ -85,8 +83,34 @@
       <filePath value="$PROJECT_DIR$/ledger/main.go" />
       <method v="2" />
     </configuration>
+    <configuration name="TestBudgetHandlers in github.com/Deevins/go_dz_2_univer/gateway/internal/api" type="GoTestRunConfiguration" factoryName="Go Test" temporary="true" nameIsGenerated="true">
+      <module name="go_dz_2_univer" />
+      <working_directory value="$PROJECT_DIR$/gateway/internal/api" />
+      <root_directory value="$PROJECT_DIR$/gateway" />
+      <kind value="PACKAGE" />
+      <package value="github.com/Deevins/go_dz_2_univer/gateway/internal/api" />
+      <directory value="$PROJECT_DIR$" />
+      <filePath value="$PROJECT_DIR$" />
+      <framework value="gotest" />
+      <pattern value="^\QTestBudgetHandlers\E$" />
+      <method v="2" />
+    </configuration>
+    <configuration name="TestTransactionValidate in github.com/Deevins/go_dz_2_univer/ledger/pkg/ledger" type="GoTestRunConfiguration" factoryName="Go Test" temporary="true" nameIsGenerated="true">
+      <module name="go_dz_2_univer" />
+      <working_directory value="$PROJECT_DIR$/ledger/pkg/ledger" />
+      <root_directory value="$PROJECT_DIR$/ledger" />
+      <kind value="PACKAGE" />
+      <package value="github.com/Deevins/go_dz_2_univer/ledger/pkg/ledger" />
+      <directory value="$PROJECT_DIR$" />
+      <filePath value="$PROJECT_DIR$" />
+      <framework value="gotest" />
+      <pattern value="^\QTestTransactionValidate\E$" />
+      <method v="2" />
+    </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Go Test.TestBudgetHandlers in github.com/Deevins/go_dz_2_univer/gateway/internal/api" />
+        <item itemvalue="Go Test.TestTransactionValidate in github.com/Deevins/go_dz_2_univer/ledger/pkg/ledger" />
         <item itemvalue="Go Build.go build github.com/Deevins/go_dz_2_univer/ledger" />
       </list>
     </recent_temporary>
