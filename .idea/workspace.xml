@@ -5,15 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="8f93fe61-ba33-46f5-967f-4f5e8efe0856" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/gateway/internal/api/handlers_test.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ledger/pkg/ledger/ledger_test.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/go_dz_2_univer.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/go_dz_2_univer.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gateway/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/gateway/go.mod" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gateway/internal/api/handlers.go" beforeDir="false" afterPath="$PROJECT_DIR$/gateway/internal/api/handlers.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ledger/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/ledger/go.mod" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ledger/go.sum" beforeDir="false" afterPath="$PROJECT_DIR$/ledger/go.sum" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ledger/pkg/ledger/service.go" beforeDir="false" afterPath="$PROJECT_DIR$/ledger/pkg/ledger/service.go" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -31,7 +23,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="feature/task-4" />
+        <entry key="$PROJECT_DIR$" value="feature/task-6" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -59,7 +51,7 @@
     "RunOnceActivity.go.formatter.settings.were.checked": "true",
     "RunOnceActivity.go.migrated.go.modules.settings": "true",
     "RunOnceActivity.go.modules.go.list.on.any.changes.was.set": "true",
-    "git-widget-placeholder": "feature/task-5",
+    "git-widget-placeholder": "feature/task-7",
     "go.import.settings.migrated": "true",
     "go.sdk.automatically.set": "true",
     "last_opened_file_path": "C:/Users/dezer/GolandProjects/go_dz_2_univer",
