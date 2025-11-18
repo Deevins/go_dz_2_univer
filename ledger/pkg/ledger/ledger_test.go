@@ -146,6 +146,7 @@ func TestAddTransactionWithBudgetLimit(t *testing.T) {
 	if err == nil {
 		t.Fatalf("expected budget exceeded error, got nil")
 	}
+
 	if err.Error() != "budget exceeded" {
 		t.Fatalf("expected error 'budget exceeded', got: %v", err)
 	}
